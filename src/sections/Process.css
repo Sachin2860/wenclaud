@@ -1,0 +1,131 @@
+.process-section {
+  background: var(--bg-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.process-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+}
+
+.process-track {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  position: relative;
+  padding: 40px 0;
+}
+
+.process-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 0 12px;
+}
+
+/* Horizontal connector */
+.step-connector {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), rgba(0, 212, 255, 0.1));
+  z-index: 0;
+}
+
+/* Bubble */
+.step-bubble {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 136, 255, 0.1));
+  border: 2px solid rgba(0, 212, 255, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.15);
+  transition: all 0.3s ease;
+}
+
+.process-step:hover .step-bubble {
+  border-color: var(--primary);
+  box-shadow: 0 0 36px rgba(0, 212, 255, 0.35);
+  transform: scale(1.08);
+}
+
+.step-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.step-num {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.05em;
+}
+
+/* Body card */
+.step-body {
+  padding: 20px 16px;
+  text-align: center;
+  width: 100%;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.process-step:hover .step-body {
+  border-color: rgba(0, 212, 255, 0.25);
+  transform: translateY(-4px);
+}
+
+.step-body h3 {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.step-body p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .process-track {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .step-connector {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .process-track {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .process-track {
+    grid-template-columns: 1fr;
+  }
+}
